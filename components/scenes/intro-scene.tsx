@@ -7,7 +7,6 @@ interface IntroSceneProps {
   onComplete: () => void
 }
 
-
 const lines = [
   "Hey you...",
   "Valentine’s Day is coming up…",
@@ -23,11 +22,10 @@ const lines = [
   "But… I wanted to ask you something.",
   "",
   "As someone 'DARING' said…",
-  "“Dar ke aage jeet hai.”",
+  "“DAR KE AAGE JEET HAI”",
   "",
   "So I gathered the courage…",
 ]
-
 
 const TYPING_SPEED = 80
 const PAUSE_BETWEEN_LINES = 1200
@@ -66,7 +64,6 @@ export function IntroScene({ onComplete }: IntroSceneProps) {
         setCharIndex((c) => c + 1)
       }, TYPING_SPEED)
     } else {
-      // Finished typing this line, pause before next
       setPhase("pausing")
     }
 
@@ -102,8 +99,7 @@ export function IntroScene({ onComplete }: IntroSceneProps) {
     setFadingOut(true)
     timerRef.current = setTimeout(() => {
       onCompleteRef.current()
-    }, 800)
-
+    }, 1000) // Slightly longer delay before next page
     return clearTimer
   }, [phase, clearTimer])
 
@@ -114,18 +110,19 @@ export function IntroScene({ onComplete }: IntroSceneProps) {
 
   return (
     <motion.div
-      className="flex min-h-dvh flex-col items-center justify-center px-6"
+      className="flex min-h-screen flex-col justify-center px-6"
       animate={{ opacity: fadingOut ? 0 : 1 }}
       transition={{ duration: 0.6 }}
     >
-      <div className="flex w-full max-w-sm flex-col gap-3">
+      <div className="flex w-full max-w-sm flex-col gap-3 mx-auto">
         <AnimatePresence>
           {completedLines.map((line, i) => (
             <motion.p
               key={`completed-${i}`}
               initial={{ opacity: 1 }}
               animate={{ opacity: 0.4 }}
-              className="font-script text-xl text-muted-foreground"
+              exit={{ opacity: 0 }}
+              className="font-script text-xl text-muted-foreground text-left break-words w-full"
             >
               {line}
             </motion.p>
@@ -138,7 +135,7 @@ export function IntroScene({ onComplete }: IntroSceneProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="font-script text-2xl text-foreground"
+            className="font-script text-2xl text-foreground text-left break-words w-full"
           >
             {currentText}
             {!fadingOut && (
